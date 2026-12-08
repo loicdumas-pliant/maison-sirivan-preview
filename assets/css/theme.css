@@ -1,0 +1,311 @@
+/* Folio theme "patron" — Maison Sirivan, pattern-making table and fashion-site layout.
+   Layers, in order:
+   1. the "maison" theme (Fira Sans, colours, pattern-piece cuts), unchanged;
+   2. "Papier patron": graph-paper ground, kraft pieces, red marker, blue pencil, typewriter labels
+      (IBM Plex Mono);
+   3. fashion-site layout: full-screen cover photos with the title on them, site header over the
+      photo, split-screen product page, large product cards with name and price on the photo;
+   4. vivid colour (red lacquer #D6202A, white text 5.1:1): buttons, menu pockets, section numbers,
+      collection header band, edge under the large photos and above the footer.
+   Use with site.json "theme": "patron" and "wide_images": true (folio_site build 18 or later) so
+   that the full-screen photos are sharp. Written 8 December 2026 from the style mock-ups 4, 5, 6. */
+
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 300; font-display: swap; src: url("../fonts/fira-sans-latin-300-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 300; font-display: swap; src: url("../fonts/fira-sans-latin-300-italic.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 700; font-display: swap; src: url("../fonts/fira-sans-latin-700-italic.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
+
+/* ===== 1. maison ===== */
+/* theme.css — Maison Sirivan, "Interface Design 2026" brief
+   White background + charcoal + contrasting colours (silk red, jade, saffron, indigo); Leboeuk diamond watermark (footer);
+   humanist sans-serif type (Fira Sans), inspired by Integral Designers' signage.
+   LOROD reference (Pentagram): shapes cut like pattern pieces (bodice, sleeve, pocket, notches) frame the photos
+   and mark the sections. Pure CSS: nothing extra to download.
+   On purpose: no large serif headline, no coral/clay — to stay away from the "Anthropic" look. */
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/fira-sans-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: italic; font-weight: 400; font-display: swap; src: url("../fonts/fira-sans-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/fira-sans-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Fira Sans"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/fira-sans-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  --font-text: "Fira Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fira Sans", system-ui, sans-serif;
+  --font-mono: "Fira Sans", system-ui, sans-serif;
+  --color-ink: #2E2E2C;         /* charcoal */
+  --color-paper: #FFFFFF;       /* white — charcoal 13.6:1 · grey 6.9:1 · red 7.8:1 · jade 6.3:1 */
+  --color-muted: #5E5A52;       
+  --color-line: #2E2E2C;
+  --color-line-soft: #E2E2E0;
+  --color-accent: #A4161A;      /* silk red: links, buttons */
+  --color-jade: #1E6B5C;        
+  --color-indigo: #2D3C6E;      /* indigo (plant dye): 4th colour, menu — white 10.6:1 */
+  --color-saffron: #D9A21B;     /* saffron: decoration, or text on charcoal only (5.9:1) */
+  --color-focus: #A4161A;
+  --tracking-caps: 0.06em;
+  /* pattern pieces (coordinates in %, so valid at every screen size) */
+  /* cover: abstract piece — a single armhole curve, two notches, slightly bias-cut edges */
+  --cut-cover: polygon(0% 22%, 5.5% 21%, 10% 18.5%, 13.5% 14.5%, 16% 9.5%, 17.5% 4.5%, 18% 0%, 100% 3%,
+                       100% 60%, 98.3% 62%, 100% 64%, 100% 100%, 42% 97.7%, 40.5% 95.4%, 39% 97.6%, 0% 96%);
+  --cut-cover-back: polygon(6% 5%, 100% 0%, 95% 100%, 0% 93%);
+  --cut-sleeve: polygon(0% 14%, 7% 8.5%, 16% 4.2%, 27% 1.4%, 39% 0.2%, 48.5% 0%, 50% 2.2%, 51.5% 0%, 61% 0.2%,
+                        73% 1.4%, 84% 4.2%, 93% 8.5%, 100% 14%, 97% 100%, 3% 100%);
+  --cut-pocket: polygon(0% 0%, 100% 0%, 100% 88%, 50% 100%, 0% 88%);
+}
+body { font-size: 1.125rem; }
+h1, h2, h3 { font-weight: 700; letter-spacing: -0.015em; }
+h1 { font-size: clamp(2.6rem, 1.4rem + 5.2vw, 6.2rem); line-height: 0.98; letter-spacing: -0.03em; }
+.lead { font-size: var(--step-1); color: var(--color-ink); max-width: 38rem; }
+
+/* header: handwritten logo, lowercase menu (signage), current page underlined */
+.site-header { border-block-end: 0; background: var(--color-paper); }
+/* fine topstitching under the header: charcoal hairline, then a row of gold-thread stitches (#B8871A),
+   each stitch drawn like a thread (round ends, light shadow) — decorative detail, no text */
+.site-header::after {
+  content: ""; display: block; block-size: 11px;
+  background:
+    linear-gradient(var(--color-ink), var(--color-ink)) 0 0 / 100% 1px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='6'%3E%3Cline x1='2' y1='3.7' x2='8.6' y2='3.7' stroke='rgba(0,0,0,0.13)' stroke-width='1.2' stroke-linecap='round'/%3E%3Cline x1='2' y1='3' x2='8.6' y2='3' stroke='%23B8871A' stroke-width='1.2' stroke-linecap='round'/%3E%3C/svg%3E") 0 5px / 11px 6px repeat-x;
+}
+.brand { align-items: flex-start; }
+.brand-logo { display: block; block-size: 2.6rem; inline-size: auto; max-inline-size: 100%; margin-block-end: 0.5rem; }
+@media (max-width: 39.99rem) { .brand-logo { block-size: 1.9rem; } }
+.brand-tagline { font-size: 0.8rem; font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-ink); }
+/* menu: each item in a coloured pocket — red, jade, saffron, indigo (4 colours, one per item)
+   compact size: fits on one line from 320 px; the shape is on ::before so the keyboard focus outline
+   is not clipped; current page = underlined text */
+.site-nav ul { gap: 0.4rem; flex-wrap: nowrap; }
+.site-nav a {
+  position: relative; isolation: isolate; display: inline-flex; align-items: center; min-block-size: 36px;
+  padding: 0.3rem 0.7rem 0.6rem; font-size: 0.95rem; text-transform: lowercase; font-weight: 600; line-height: 1.1;
+  text-decoration: none; border: 0; color: #fff;                                   /* white on red 7.8:1 */
+}
+.site-nav a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--color-accent); clip-path: var(--cut-pocket); }
+.site-nav li:nth-child(4n+2) a::before { background: var(--color-jade); }          /* white on jade 6.3:1 */
+.site-nav li:nth-child(4n+3) a { color: var(--color-ink); }                        /* charcoal on saffron 5.9:1 */
+.site-nav li:nth-child(4n+3) a::before { background: var(--color-saffron); }
+.site-nav li:nth-child(4n) a::before { background: var(--color-indigo); }          /* white on indigo 10.6:1 */
+.site-nav a:hover, .site-nav a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.site-nav a:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+@media (max-width: 39.99rem) { .site-nav a { font-size: 0.85rem; padding: 0.25rem 0.5rem 0.55rem; } .site-nav ul { gap: 0.3rem; } }
+@media (max-width: 22rem) { .site-nav a { padding-inline: 0.4rem; } .site-nav ul { gap: 0.2rem; } }
+
+.page-header { padding-block: var(--space-xl) var(--space-l); }
+.page-meta { text-transform: uppercase; letter-spacing: var(--tracking-caps); font-weight: 600; color: var(--color-jade); }
+.breadcrumb a { color: var(--color-muted); }
+
+/* sections: number 01… in a coloured pocket, solid charcoal rule */
+.section { border-block-start: 2px solid var(--color-ink); }
+.section h2 { font-size: var(--step-3); }
+.section h2::before {
+  display: grid; place-items: center; inline-size: 3rem; block-size: 3.4rem; padding-block-end: 0.35rem; margin-block-end: 0.9rem;
+  font-family: var(--font-text); font-size: 1.05rem; font-weight: 700; letter-spacing: 0;
+  clip-path: var(--cut-pocket); background: var(--color-accent); color: #fff;             /* white on red 7.8:1 */
+}
+.section:nth-of-type(3n+2) h2::before { background: var(--color-jade); }                 /* white on jade 6.3:1 */
+.section:nth-of-type(3n) h2::before { background: var(--color-saffron); color: var(--color-ink); } /* charcoal on saffron 5.9:1 */
+.section-body ol, .intro ol { border-block-start-color: var(--color-line-soft); }
+.section-body ol > li, .intro ol > li { padding-inline-start: 3.5rem; padding-block: 1.1rem; border-block-end-color: var(--color-line-soft); }
+.section-body ol > li::before, .intro ol > li::before { font-family: var(--font-text); font-weight: 700; font-size: var(--step-2); color: var(--color-accent); inset-block-start: 1rem; line-height: 1; }
+.section-body ol > li strong, .intro ol > li strong { font-weight: 700; }
+.section-body ul > li::marker { color: var(--color-accent); content: "◆  "; font-size: 0.8em; }
+blockquote { font-style: normal; font-weight: 600; font-size: var(--step-2); line-height: 1.25; border-inline-start: 6px solid var(--color-saffron); padding-inline-start: var(--space-s); }
+
+/* links: silk red, underlined (recognisable without colour) */
+a { color: var(--color-accent); }
+.section-body p.cta > a {
+  display: inline-block; min-block-size: 44px; padding: 0.65rem 1.3rem; background: var(--color-ink); color: var(--color-paper);
+  text-decoration: none; font-weight: 600;
+}
+.section-body p.cta > a:hover { background: var(--color-accent); }
+
+/* cover: the photo is cut as an abstract pattern piece (one curve, two notches),
+   laid on a second, differently shaped saffron piece, offset */
+.cover { position: relative; isolation: isolate; }
+.cover img { max-height: 92vh; clip-path: var(--cut-cover); }
+.cover::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 var(--gutter); translate: -0.9rem 0.9rem;
+  background: var(--color-saffron); clip-path: var(--cut-cover-back);
+}
+@media (min-width: 60rem) {
+  .page:has(> .cover-portrait) > .cover-portrait { margin-block-end: 2.6rem; }
+  .page:has(> .cover-portrait) > .cover-portrait::before { inset: 0; translate: -1.6rem 1.6rem; }
+}
+.cover:not(.cover-portrait)::before { inset: 0; }
+/* photos in the text: every other one cut as a sleeve, the others as a pocket */
+.figure img { clip-path: var(--cut-sleeve); }
+.section:nth-of-type(even) .figure img { clip-path: var(--cut-pocket); }
+/* gallery: plain photos, no cut (cuts are kept for single photos) */
+.gallery .figure img, .section:nth-of-type(even) .gallery .figure img { clip-path: none; }
+@media print { .cover img, .figure img { clip-path: none; } .cover::before { display: none; } }
+/* portrait cover on large screens: the whole photo (nothing cropped, the painted logo stays visible)
+   is centred in the page; the title and lead overlap its lower right edge, on the bare wall,
+   in a white panel (text contrast unchanged) */
+@media (min-width: 60rem) {
+  .page:has(> .cover-portrait) {
+    --cover-h: clamp(32rem, calc(100vh - 9rem), 52rem);    /* photo height */
+    --cover-w: calc(var(--cover-h) * 0.75);                 /* 3:4 photo */
+    --overlap: 9rem;                                        /* part of the panel overlapping the photo */
+    display: grid; max-width: var(--page-max); margin-inline: auto; padding-inline: var(--gutter);
+    grid-template-columns: [full-start] minmax(0, 1fr) [img-start] calc(var(--cover-w) - var(--overlap)) [head-start] var(--overlap) [img-end] minmax(0, 1fr) [full-end];
+  }
+  .page:has(> .cover-portrait) > .cover-portrait {
+    grid-column: img-start / img-end; grid-row: 1; align-self: start; margin: var(--space-s) 0 2.6rem; padding: 0;
+  }
+  .page:has(> .cover-portrait) > .cover-portrait img { block-size: var(--cover-h); inline-size: 100%; max-height: none; object-fit: cover; }
+  .page:has(> .cover-portrait) > .page-header {
+    grid-column: head-start / full-end; grid-row: 1; align-self: end; z-index: 2;
+    max-inline-size: 30rem; margin: 0 0 5rem; padding: var(--space-m); background: var(--color-paper);
+  }
+  .page:has(> .cover-portrait) > .page-header h1 { font-size: clamp(2.4rem, 3.6vw, 3.8rem); }
+  .page:has(> .cover-portrait) > .page-body { grid-column: full-start / full-end; grid-row: 2; padding-inline: 0; }
+}
+figcaption { color: var(--color-muted); }
+
+/* footer: charcoal, Leboeuk diamond watermark */
+.site-footer { background: var(--color-ink) url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 40 40'><g fill='none' stroke='%23EFE9DD' stroke-opacity='0.10' stroke-width='1.5'><path d='M20 2 L38 20 L20 38 L2 20Z'/><path d='M20 10 L30 20 L20 30 L10 20Z'/></g><path d='M20 17 L23 20 L20 23 L17 20Z' fill='%23D9A21B' fill-opacity='0.35'/></svg>") 0 0 / 40px 40px repeat; color: #D8D0C1; border: 0; }
+.site-footer a, .footer-links a { color: #fff; }
+.footer-logo { display: block; block-size: 2.2rem; inline-size: auto; max-inline-size: 100%; margin-block-end: var(--space-s); }
+.site-footer :focus-visible { outline-color: var(--color-saffron); }
+.post h2 { font-style: normal; }
+
+/* ===== 2. papier patron ===== */
+/* "Papier patron": the pattern-making table; graph paper ground, kraft pattern card,
+   red marker and blue pencil, typewriter labels (IBM Plex Mono) */
+:root {
+  --color-ink: #1B1B1B; --color-paper: #FFFFFF; --color-muted: #545454; --color-line-soft: #DCE4EC;
+  --color-accent: #C8102E; --color-pencil: #1F5FA8; --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --kraft: #C9A878;
+}
+body { background-color: #fff; background-image:
+   linear-gradient(#DCE6F0 1px, transparent 1px), linear-gradient(90deg, #DCE6F0 1px, transparent 1px),
+   linear-gradient(#EEF3F8 1px, transparent 1px), linear-gradient(90deg, #EEF3F8 1px, transparent 1px);
+  background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px; }
+.site-header { background: #fff; }
+.site-header::after { block-size: 9px; background:
+    linear-gradient(#1B1B1B, #1B1B1B) 0 0 / 100% 1px no-repeat,
+    radial-gradient(circle, #1F5FA8 1.3px, transparent 1.6px) 0 5px / 9px 6px repeat-x; }
+.brand-tagline, .page-meta, .breadcrumb, .product-kicker, .product-label, .product-facts dt, .post-date, figcaption {
+  font-family: var(--font-mono); letter-spacing: 0.02em; }
+.page-meta { color: #C8102E; }
+.site-nav a, .site-nav li:nth-child(n) a { font-family: var(--font-mono); font-weight: 600; color: #1B1B1B; }
+.site-nav a::before, .site-nav li:nth-child(n) a::before { background: var(--kraft); }
+.site-nav a[aria-current="page"]::before { background: #1B1B1B; }
+.site-nav a[aria-current="page"] { color: #fff; }
+.page:has(> .cover-portrait) > .page-header { background: #fff; outline: 1px dashed #1F5FA8; outline-offset: 6px; }
+.section { border-block-start: 1px dashed #1F5FA8; }
+.section h2::before, .section:nth-of-type(n) h2::before {
+  clip-path: none; border-radius: 50%; inline-size: 3rem; block-size: 3rem; padding: 0;
+  background: transparent; color: #C8102E; border: 2px solid #C8102E; font-family: var(--font-mono); }
+.section-body ul > li::marker { color: #C8102E; content: "✕  "; }
+.section-body ol > li::before, .intro ol > li::before { color: #C8102E; font-family: var(--font-mono); }
+blockquote { border-inline-start: 2px dashed #C8102E; }
+a { color: #C8102E; }
+/* cover: kraft pattern card behind the cut photo, with a grain line (double arrow) */
+.cover::before { background: var(--kraft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='600' viewBox='0 0 60 600'%3E%3Cg stroke='%231B1B1B' stroke-width='2' fill='none'%3E%3Cpath d='M30 40V560'/%3E%3Cpath d='M18 64L30 40L42 64M18 536L30 560L42 536'/%3E%3C/g%3E%3C/svg%3E") 3.5% 55% / auto 62% no-repeat; }
+.product .button { background: #1B1B1B; color: #fff; border-color: #1B1B1B; border-radius: 0; font-family: var(--font-mono); font-weight: 600; }
+.product .button-quiet { background: #fff; color: #1B1B1B; }
+.sizes li { font-family: var(--font-mono); }
+.product-gallery, .product-card figure { background: #fff; }
+.product-card-name { font-family: var(--font-text); }
+.product-card-price { font-family: var(--font-mono); color: #C8102E; }
+.site-footer { background-color: #1B1B1B; background-image:
+   linear-gradient(rgba(255,255,255,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.06) 1px, transparent 1px);
+   background-size: 20px 20px; }
+
+@media (min-width: 60rem) { .page:has(> .cover-portrait) > .cover-portrait::before { translate: -3.2rem 2.6rem; } }
+
+/* product page: the main photo laid on a pattern piece, like the cover */
+.product-main { position: relative; isolation: isolate; }
+.product-main::before { content: ""; position: absolute; inset: 0; z-index: -1; translate: -1.2rem 1.2rem; clip-path: var(--cut-cover-back); background: var(--kraft); }
+.product-section h2 { font-weight: 700; }
+
+/* ===== 3. fashion-site layout ===== */
+/* "fashion site" layout on the Papier patron style: full-screen photos with the text on them */
+:root { --hero-h: 92svh; }
+/* cover (home and pages with a cover): photo edge to edge, full screen, title and lead on the photo */
+.page:has(> .cover) { display: block; position: relative; max-width: none; padding: 0; }
+.page:has(> .cover) > .cover { grid-column: auto; margin: 0; padding: 0; position: relative; }
+.page:has(> .cover) > .cover::before { display: none; }
+.page:has(> .cover) > .cover img {
+  inline-size: 100%; block-size: var(--hero-h); max-height: none; object-fit: cover; object-position: 50% 22%;
+  /* the pattern-piece idea kept: a notch in the middle of the bottom edge */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 51.5% 100%, 50% 97.5%, 48.5% 100%, 0 100%); }
+.page:has(> .cover) > .cover::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgba(10,10,10,.72) 0%, rgba(10,10,10,.35) 38%, rgba(10,10,10,0) 65%); }
+.page:has(> .cover) > .page-header {
+  position: absolute; z-index: 2; inset: 0 0 auto 0; block-size: var(--hero-h); max-inline-size: none; margin: 0;
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 0 var(--gutter) 9svh;
+  background: none; outline: 0; color: #fff; }
+.page:has(> .cover) > .page-header h1 { color: #fff; font-size: clamp(2.6rem, 1.2rem + 5.6vw, 6.8rem); max-inline-size: 14ch; }
+.page:has(> .cover) > .page-header .lead { color: #fff; max-inline-size: 34rem; }
+.page:has(> .cover) > .page-body { padding-inline: var(--gutter); max-width: var(--page-max); margin-inline: auto; }
+.page:has(> .cover-portrait) > .page-header h1 { font-size: clamp(2.6rem, 1.2rem + 5.6vw, 6.8rem); }
+
+/* collection: big photos, three across, name and price on the photo */
+.section:has(.product-grid) { display: block; }
+.section:has(.product-grid) h2 { margin-block-end: var(--space-m); }
+.product-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0.6rem; }
+.product-card { position: relative; color: #fff; }
+.product-card figure { margin: 0; position: relative; background: none; }
+.product-card figure::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(10,10,10,.65) 0%, rgba(10,10,10,0) 45%); }
+.product-card img { aspect-ratio: 3 / 4; }
+.product-card-name, .product-card-designation, .product-card-price { position: absolute; left: 1.2rem; color: #fff; z-index: 1; }
+.product-card-name { bottom: 3.9rem; font-size: var(--step-3); font-weight: 700; line-height: 1; }
+.product-card-designation { bottom: 2rem; font-family: var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+.product-card-price { bottom: 0.8rem; color: #fff; font-family: var(--font-mono); }
+.section-body ul.product-grid > li::marker { content: none; }
+
+/* product page: split screen — photo edge to edge on the left, full height; details on the right */
+@media (min-width: 56rem) {
+  .product.wrap { max-width: none; padding-inline: 0; padding-block-start: 0; }
+  .product > .breadcrumb { position: absolute; z-index: 2; padding: 1rem var(--gutter); }
+  .product > .breadcrumb a, .product > .breadcrumb li { color: #fff; }
+  .product-top { grid-template-columns: 55vw 1fr; gap: 0; margin: 0; }
+  .product-main::before { display: none; }
+  .product-main img { inline-size: 100%; block-size: 100svh; object-fit: cover; clip-path: polygon(0 0, 100% 0, 100% 100%, 51.5% 100%, 50% 97.8%, 48.5% 100%, 0 100%); }
+  .product-info { position: sticky; top: 0; padding: var(--space-xl) var(--gutter) var(--space-l) var(--space-l); }
+  .product-info h1 { font-size: clamp(3rem, 2rem + 4vw, 6rem); }
+  .product > :not(.product-top):not(.breadcrumb) { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--gutter); }
+}
+/* the site header lies on the full-screen photo (white logo), as on fashion sites */
+body:has(.page > .cover) { --hero-h: 100svh; }
+body:has(.page > .cover) .site-header { position: absolute; inset: 0 0 auto 0; z-index: 5; background: transparent; }
+body:has(.page > .cover) .site-header::after { background: radial-gradient(circle, rgba(255,255,255,.75) 1.3px, transparent 1.6px) 0 5px / 9px 6px repeat-x; }
+body:has(.page > .cover) .brand-logo { filter: invert(1); }
+body:has(.page > .cover) .brand-tagline { color: #fff; }
+.page:has(> .cover) > .cover img { object-position: 50% 12%; }
+.page:has(> .cover) > .cover::after { background:
+  linear-gradient(to bottom, rgba(10,10,10,.45) 0%, rgba(10,10,10,0) 22%),
+  linear-gradient(to top, rgba(10,10,10,.72) 0%, rgba(10,10,10,.35) 38%, rgba(10,10,10,0) 65%); }
+.section:has(.product-grid) .section-body { max-inline-size: none; grid-column: 1 / -1; }
+
+/* ===== 4. vivid colour ===== */
+/* #D6202A COLOUR — buttons and coloured grounds (menu pockets, pattern pieces, footer band, panels) */
+:root { --vivid: #D6202A; --on-vivid: #FFFFFF; --kraft: #D6202A; }
+.site-nav a::before, .site-nav li:nth-child(n) a::before { background: var(--vivid); }
+.site-nav a, .site-nav li:nth-child(n) a { color: var(--on-vivid); }
+.site-nav a[aria-current="page"]::before { background: #1B1B1B; }
+.site-nav a[aria-current="page"] { color: #fff; }
+.product .button { background: var(--vivid); border-color: var(--vivid); color: var(--on-vivid); }
+.product .button:hover { background: #1B1B1B; border-color: #1B1B1B; color: #fff; }
+.product .button-quiet { background: #fff; color: #1B1B1B; border-color: #1B1B1B; }
+.product .button-quiet:hover { background: var(--vivid); border-color: var(--vivid); color: var(--on-vivid); }
+.sizes li { border-color: #1B1B1B; }
+.section h2::before, .section:nth-of-type(n) h2::before { background: var(--vivid); color: var(--on-vivid); border-color: var(--vivid); }
+.page-meta, .product-kicker { color: #1B1B1B; }
+.product-card-price { color: #fff; }
+.product-card-name { text-shadow: 0 1px 12px rgba(0,0,0,.35); }
+.product-card figure::before { content: ""; position: absolute; z-index: 1; left: 1.2rem; bottom: 5.9rem; inline-size: 2.4rem; block-size: 5px; background: var(--vivid); }
+/* the collection page header and the product details on a coloured ground */
+.page:not(:has(> .cover)) > .page-header { background: var(--vivid); color: var(--on-vivid); padding-block: var(--space-xl); margin-block-end: var(--space-l);
+  max-inline-size: none; padding-inline: max(var(--gutter), calc((100vw - var(--page-max)) / 2 + var(--gutter))); }
+.page:not(:has(> .cover)) > .page-header h1, .page:not(:has(> .cover)) > .page-header .lead { color: var(--on-vivid); }
+.site-footer { border-block-start: 10px solid var(--vivid); }
+.page:has(> .cover) > .cover img { clip-path: none; }
+.page:has(> .cover) > .cover { border-block-end: 10px solid var(--vivid); }
+
+/* keyboard focus stays visible on the photo */
+body:has(.page > .cover) .site-header :focus-visible,
+.page:has(> .cover) > .page-header :focus-visible { outline-color: #fff; }

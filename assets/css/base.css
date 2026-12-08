@@ -1,0 +1,352 @@
+/* ==========================================================================
+   base.css — stylesheet shared by the Sirivan sites
+   Structure, typography and accessibility. Colours, fonts and a few
+   brand-specific details live in theme.css (variables below).
+   ========================================================================== */
+
+/* 1. Variables (defaults, redefined by each theme) ------------------------ */
+:root {
+  --font-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-text);
+  --font-mono: ui-monospace, Menlo, Consolas, monospace;
+
+  --color-ink: #111;
+  --color-paper: #fff;
+  --color-muted: #666;          /* contrast ≥ 4.5:1 on white */
+  --color-line: #111;
+  --color-line-soft: #e3e3e3;
+  --color-accent: #111;
+  --color-focus: #2b45d8;
+  --color-todo: #fff3b0;
+
+  /* fluid type scale (min at 360 px, max at 1280 px) */
+  --step--1: clamp(0.83rem, 0.81rem + 0.1vw, 0.9rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.18vw, 1.1rem);
+  --step-1:  clamp(1.2rem, 1.12rem + 0.4vw, 1.45rem);
+  --step-2:  clamp(1.5rem, 1.3rem + 0.9vw, 2.1rem);
+  --step-3:  clamp(1.9rem, 1.5rem + 1.8vw, 3.1rem);
+  --step-4:  clamp(2.5rem, 1.7rem + 3.6vw, 5rem);
+
+  /* spacing */
+  --space-xs: 0.5rem;
+  --space-s:  1rem;
+  --space-m:  clamp(1.5rem, 1.2rem + 1.2vw, 2.25rem);
+  --space-l:  clamp(2.5rem, 1.8rem + 3vw, 4.5rem);
+  --space-xl: clamp(3.5rem, 2.2rem + 6vw, 8rem);
+
+  --measure: 66ch;              /* comfortable line length */
+  --page-max: 78rem;
+  --gutter: clamp(1.25rem, 0.6rem + 3vw, 3rem);
+  --leading: 1.65;
+  --tracking-caps: 0.14em;
+}
+
+/* 2. Modern reset ---------------------------------------------------------- */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { min-height: 100vh; line-height: var(--leading); -webkit-font-smoothing: antialiased; }
+img, picture, svg, video { display: block; max-width: 100%; height: auto; }
+input, button, textarea, select { font: inherit; }
+p, li, h1, h2, h3, figcaption, blockquote { overflow-wrap: break-word; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+
+/* 3. Typography ----------------------------------------------------------- */
+body {
+  font-family: var(--font-text);
+  font-size: var(--step-0);
+  color: var(--color-ink);
+  background: var(--color-paper);
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 400; line-height: 1.1; }
+h1 { font-size: var(--step-4); letter-spacing: -0.02em; }
+h2 { font-size: var(--step-3); letter-spacing: -0.01em; }
+h3 { font-size: var(--step-1); margin-block: var(--space-m) var(--space-xs); }
+p + p, p + ul, p + ol, ul + p, ol + p { margin-block-start: 1em; }
+ul, ol { padding-inline-start: 1.25em; }
+li + li { margin-block-start: 0.35em; }
+strong { font-weight: 600; }
+
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+
+blockquote {
+  margin-block: var(--space-m);
+  padding-inline-start: var(--space-m);
+  border-inline-start: 2px solid var(--color-accent);
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.25;
+}
+
+mark.todo { background: var(--color-todo); color: #111; padding-inline: 0.2em; }
+
+/* 4. Accessibility -------------------------------------------------------- */
+:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 3px; }   /* WCAG 2.4.7 */
+main:focus { outline: none; }
+/* WCAG 2.4.11: a focused element is never hidden under a sticky heading */
+:target, :focus { scroll-margin-block: var(--space-l); }
+/* WCAG 2.5.8: navigation targets at least 24 × 24 CSS px (links inside text are exempt) */
+.site-nav a, .lang a, .footer-links a, .breadcrumb a, .skip-link { display: inline-block; min-block-size: 24px; min-inline-size: 24px; padding-block: 0.3rem; }
+.skip-link {
+  position: absolute; inset-inline-start: var(--space-s); inset-block-start: -10rem;
+  z-index: 10; padding: 0.6rem 1rem; background: var(--color-ink); color: var(--color-paper);
+}
+.skip-link:focus { inset-block-start: var(--space-s); }
+
+/* 5. General layout ------------------------------------------------------- */
+.wrap { max-width: var(--page-max); margin-inline: auto; padding-inline: var(--gutter); }
+
+.site-header { border-block-end: 1px solid var(--color-line); }
+.site-header-inner {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: var(--space-s) var(--space-m); padding-block: var(--space-s);
+}
+.brand { display: flex; flex-direction: column; text-decoration: none; }
+.brand-name { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.1; }
+.brand-local { font-size: var(--step--1); }
+.brand-tagline { font-size: var(--step--1); color: var(--color-muted); }
+
+.site-nav ul, .lang ul, .footer-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; list-style: none; padding: 0; }
+.site-nav li + li, .lang li + li, .footer-links li + li { margin: 0; }
+.site-nav a { text-decoration: none; padding-block: 0.25rem; border-block-end: 1px solid transparent; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { border-block-end-color: currentColor; }
+.lang a { font-size: var(--step--1); }
+
+/* 5b. Smartphone (< 40rem): brand + language on the 1st line, menu on the 2nd */
+@media (max-width: 39.99rem) {
+  .site-header-inner { gap: 0.5rem var(--space-s); padding-block: 0.75rem; }
+  .brand { order: 1; flex: 1 1 0; min-inline-size: 0; }
+  .lang { order: 2; }
+  .site-nav { order: 3; flex-basis: 100%; }
+  .site-nav ul { gap: 0 clamp(0.9rem, 4vw, 1.25rem); }
+  .brand-tagline { display: none; }      /* the same sentence appears in the intro and the footer */
+  .page-header { padding-block: var(--space-l) var(--space-m); }
+}
+
+/* 6. Page ------------------------------------------------------------------ */
+.page-header { padding-block: var(--space-xl) var(--space-l); }
+.page-header h1 { max-width: 18ch; }
+.page-meta { margin-block-end: var(--space-m); font-size: var(--step--1); color: var(--color-muted); }
+.lead { max-width: 40rem; margin-block-start: var(--space-m); font-size: var(--step-1); line-height: 1.5; }
+
+.cover { margin-block-end: var(--space-l); }
+.cover img { width: 100%; max-height: 80vh; object-fit: cover; }
+/* portrait cover (photo taller than wide): never cropped into a banner.
+   On large screens the title and the photo sit side by side; on phones the photo follows the title. */
+.cover-portrait img { max-height: none; }
+.cover-portrait { padding-inline: var(--gutter); }
+@media (min-width: 60rem) {
+  .page:has(> .cover-portrait) {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr); column-gap: var(--space-l);
+    max-width: var(--page-max); margin-inline: auto; padding-inline: var(--gutter); align-items: center;
+  }
+  .page:has(> .cover-portrait) > .page-header { grid-column: 1; grid-row: 1; padding-inline: 0; margin: 0; }
+  .page:has(> .cover-portrait) > .cover-portrait { grid-column: 2; grid-row: 1; padding-inline: 0; margin-block: var(--space-m); }
+  .page:has(> .cover-portrait) > .cover-portrait img { max-height: 88vh; object-fit: cover; object-position: 50% 30%; }
+  .page:has(> .cover-portrait) > .page-body { grid-column: 1 / -1; padding-inline: 0; }
+}
+
+.page-body { padding-block-end: var(--space-xl); counter-reset: section; }
+.intro, .section-body { max-width: var(--measure); }
+.intro { margin-block-end: var(--space-l); }
+
+/* numbered sections 01, 02…: title on the left, text on the right */
+.section {
+  display: grid; gap: var(--space-s) var(--space-l);
+  padding-block: var(--space-l);
+  border-block-start: 1px solid var(--color-line-soft);
+  counter-increment: section;
+}
+.section h2::before {
+  content: counter(section, decimal-leading-zero);
+  display: block; margin-block-end: 0.6rem;
+  font-family: var(--font-mono); font-size: var(--step--1); letter-spacing: 0.05em; color: var(--color-muted);
+}
+@media (min-width: 60rem) {
+  .section { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .section h2 { position: sticky; inset-block-start: var(--space-m); align-self: start; font-size: var(--step-2); }
+}
+
+/* numbered lists: separated lines, number in the margin */
+.section-body ol, .intro ol { list-style: none; padding: 0; counter-reset: item; border-block-start: 1px solid var(--color-line); }
+.section-body ol > li, .intro ol > li {
+  counter-increment: item; position: relative;
+  margin: 0; padding-block: 0.9rem; padding-inline-start: 3rem; border-block-end: 1px solid var(--color-line-soft);
+}
+.section-body ol > li::before, .intro ol > li::before {
+  content: counter(item, decimal-leading-zero);
+  position: absolute; inset-inline-start: 0; inset-block-start: 1.05rem;
+  font-family: var(--font-mono); font-size: var(--step--1); color: var(--color-muted);
+}
+
+/* breadcrumb (articles) */
+.breadcrumb ol { display: flex; flex-wrap: wrap; gap: 0.25rem 0.5rem; list-style: none; padding: 0; margin-block-end: var(--space-s); font-size: var(--step--1); color: var(--color-muted); }
+.breadcrumb li { margin: 0; }
+.breadcrumb li + li::before { content: "/"; margin-inline-end: 0.5rem; }
+
+/* business card [[contact]] */
+.contact-card { margin-block: var(--space-m); border-block-start: 1px solid var(--color-line); }
+.contact-name { font-family: var(--font-display); font-size: var(--step-1); padding-block: var(--space-s) 0.5rem; }
+.contact-card dl div { display: grid; grid-template-columns: minmax(8rem, 1fr) 2fr; gap: var(--space-s); padding-block: 0.7rem; border-block-end: 1px solid var(--color-line-soft); }
+.contact-card dt { color: var(--color-muted); }
+.contact-card dd { margin: 0; }
+
+/* 7. Images ---------------------------------------------------------------- */
+.figure { margin-block: var(--space-m); }
+.figure img { width: 100%; }
+figcaption { margin-block-start: 0.6rem; font-size: var(--step--1); color: var(--color-muted); }
+
+/* 8. Journal --------------------------------------------------------------- */
+.posts { list-style: none; padding: 0; border-block-start: 1px solid var(--color-line); max-width: 52rem; }
+.journal-empty { max-width: 40rem; padding-block: var(--space-m); border-block-start: 1px solid var(--color-line); font-size: var(--step-1); }
+.post { margin: 0; padding-block: var(--space-m); border-block-end: 1px solid var(--color-line-soft); }
+.post h2 { font-size: var(--step-2); }
+.post h2 a { text-decoration: none; }
+.post h2 a:hover { text-decoration: underline; }
+.post-date { margin-block: 0.4rem 0.8rem; font-size: var(--step--1); color: var(--color-muted); }
+
+/* 9. Footer --------------------------------------------------------------- */
+.site-footer { border-block-start: 1px solid var(--color-line); font-size: var(--step--1); color: var(--color-muted); }
+.site-footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-m); padding-block: var(--space-l); }
+.footer-links a { color: var(--color-ink); }
+.copyright { margin-block-start: var(--space-s); }
+
+/* 10. Khmer (W3C, Khmer Layout Requirements) ---------------------------------
+   - no spaces between words: line breaking relies on a dictionary
+     (or on zero-width spaces U+200B placed in the text);
+   - consonants stack (coeng): taller line height, no letter spacing,
+     no uppercase or synthetic italics, no justification. */
+:lang(km) { --leading: 1.9; --tracking-caps: 0; font-synthesis: none; text-align: start; }
+:lang(km) h1, :lang(km) h2, :lang(km) h3 { letter-spacing: 0; line-height: 1.5; }
+:lang(km) em, :lang(km) i, :lang(km) blockquote, :lang(km) .post h2 { font-style: normal; }
+:lang(km) em { font-weight: 600; }
+:lang(km) * { text-transform: none; }
+
+/* 11. Print -------------------------------------------------------------- */
+@media print {
+  .site-nav, .lang, .skip-link, .footer-links { display: none; }
+  body { font-size: 11pt; color: #000; }
+  .page-header, .section { padding-block: 1rem; }
+  .section { display: block; break-inside: avoid; }
+  .section h2 { position: static; }
+  .page-body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.85em; }
+  .cover img { max-height: 10cm; }
+}
+
+/* 7b. Gallery: several consecutive image lines in the Markdown — 2 columns, 4:5 crop */
+.gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-s); margin-block: var(--space-m); }
+.gallery .figure { margin: 0; }
+.gallery .figure img { aspect-ratio: 4 / 5; object-fit: cover; block-size: auto; }
+.gallery figcaption { margin-block-start: 0.4rem; }
+
+.gallery-link { display: block; position: relative; }
+.gallery-link::after {                                  /* small magnifier: the photo opens large */
+  content: ""; position: absolute; inset-block-end: 0.5rem; inset-inline-end: 0.5rem; inline-size: 2rem; block-size: 2rem;
+  background: var(--color-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E2E2C' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6'/%3E%3Cpath d='M15 15l5 5M10.5 8v5M8 10.5h5'/%3E%3C/svg%3E") center / 1.2rem no-repeat;
+  opacity: 0.9;
+}
+.gallery-link:hover img { filter: brightness(0.92); }
+.visually-hidden { position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* 7c. "View larger" photo page: bar (back, previous, n / total, next) always visible above
+   the photo; the whole photo fits in the screen height */
+.viewer { padding-block: var(--space-s) var(--space-l); }
+.viewer-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.5rem 1rem; margin-block-end: var(--space-s); }
+.viewer-back { display: inline-flex; align-items: center; gap: 0.4em; min-block-size: 44px; font-weight: 600; }
+.viewer-pager { display: flex; align-items: center; gap: 0.5rem; }
+.viewer-pager a { display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; font-size: 1.3rem; font-weight: 700;
+  text-decoration: none; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink); }
+.viewer-pager a:hover { background: var(--color-ink); color: var(--color-paper); }
+.viewer-count { min-inline-size: 4.5em; text-align: center; color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.viewer-title { font-size: var(--step-0); font-weight: 600; margin-block: 0 var(--space-xs); }
+.viewer-figure { margin: 0; }
+.viewer-figure img { display: block; margin-inline: auto; inline-size: auto; max-inline-size: 100%; block-size: auto;
+  max-block-size: max(18rem, calc(100svh - 16rem)); object-fit: contain; }
+
+/* 12. Points of sale: [[place id]] — details, clickable symbolic map (opens Google Maps), directions button.
+   The map is an inline SVG: nothing is requested from Google until the visitor clicks. */
+.place { margin-block: var(--space-m); border-block-start: 1px solid var(--color-line); padding-block-start: var(--space-s); }
+.place .contact-card { margin-block: 0; border: 0; }
+.place-name { font-weight: 700; margin: 0; }
+.place-address { margin-block: 0.3rem 0; }
+.place-note { color: var(--color-muted); }
+.place-map { position: relative; display: block; margin-block-start: var(--space-s); color: var(--color-ink); text-decoration: none; }
+.map-symbol { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 5 / 3; }
+.m-ground { fill: var(--color-line-soft); }
+.m-block { fill: var(--color-paper); opacity: 0.55; }
+.m-road path { fill: none; stroke: var(--color-paper); stroke-width: 14; }
+.m-river { fill: none; stroke: var(--color-jade, var(--color-accent)); stroke-width: 9; stroke-linecap: round; opacity: 0.35; }
+.m-route { fill: none; stroke: var(--color-accent); stroke-width: 3.5; stroke-dasharray: 2 9; stroke-linecap: round; }
+.m-pin path { fill: var(--color-accent); }
+.m-pin-dot { fill: var(--color-paper); }
+.place-map-cta {
+  position: absolute; inset-inline-end: 0.75rem; inset-block-end: 0.75rem;
+  display: inline-flex; align-items: center; min-block-size: 44px; padding: 0.6rem 1.1rem;
+  background: var(--color-ink); color: var(--color-paper); font-weight: 600;
+}
+.place-map-cta span { margin-inline-start: 0.35em; }
+.place-map:hover .place-map-cta { background: var(--color-accent); color: #fff; }
+.place-map:hover .m-route { stroke-dasharray: none; }
+.place-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-block: var(--space-s); }
+.place-actions .button {
+  display: inline-flex; align-items: center; min-block-size: 44px; padding: 0.6rem 1.1rem;
+  background: var(--color-ink); color: var(--color-paper); font-weight: 600; text-decoration: none;
+}
+.place-actions .button span { margin-inline-start: 0.35em; }
+.place-actions .button-quiet { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink); }
+.place-actions .button-quiet:hover { background: var(--color-ink); color: var(--color-paper); }
+@media print { .place-map { display: none; } }
+
+/* 13. Products (catalogue): product page and [[products]] grid. Same look as the Tate mock-up
+   (sites/maison-sirivan/tate-mockup/product.css); only theme variables, --cut-pocket is optional. */
+.product { padding-block: var(--space-l) var(--space-xl); }
+.product-top { display: grid; gap: var(--space-l); align-items: start; margin-block-start: var(--space-s); }
+@media (min-width: 56rem) { .product-top { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); } }
+.product-gallery figure { margin: 0; }
+.product-main img { inline-size: 100%; block-size: auto; aspect-ratio: 3 / 4; object-fit: cover; clip-path: var(--cut-pocket, none); }
+.product-thumbs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-s); list-style: none; padding: 0; margin: var(--space-s) 0 0; }
+.product-thumbs img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; }
+@media (min-width: 56rem) { .product-info { position: sticky; inset-block-start: var(--space-m); } }
+.product-kicker { font-size: var(--step--1); font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--color-muted); margin: 0; }
+.product-info h1 { margin-block: 0.25rem 0.25rem; }
+.product-designation { margin: 0 0 var(--space-xs); color: var(--color-muted); }
+.product-price { font-size: var(--step-1); font-weight: 600; margin: 0; }
+.product-label { font-size: var(--step-0); font-weight: 600; margin-block: var(--space-m) var(--space-xs); }
+.product-count { color: var(--color-muted); font-weight: 400; }
+.product-order-lead { max-width: 32rem; margin-block: 0 var(--space-xs); color: var(--color-muted); font-size: var(--step--1); }
+.product-actions { display: flex; flex-wrap: wrap; gap: var(--space-xs); margin-block: var(--space-xs) var(--space-m); }
+.product .button { display: inline-flex; align-items: center; min-block-size: 44px; padding: 0.6rem 1.1rem; background: var(--color-ink); color: var(--color-paper);
+                   text-decoration: none; font-weight: 600; }
+.product .button:hover { background: var(--color-accent); color: var(--color-paper); }
+.product .button-quiet { background: transparent; color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-ink); }
+.product .button-quiet:hover { background: var(--color-ink); color: var(--color-paper); }
+.product-facts { margin: var(--space-m) 0 0; border-block-start: 1px solid var(--color-line-soft); }
+.product-facts div { display: grid; grid-template-columns: 7rem 1fr; gap: var(--space-s); padding-block: 0.6rem; border-block-end: 1px solid var(--color-line-soft); }
+.product-facts dt { color: var(--color-muted); }
+.product-facts dd { margin: 0; }
+.sizes { display: flex; flex-wrap: wrap; gap: 0.4rem; list-style: none; padding: 0; margin: 0; }
+.sizes li { min-inline-size: 2.75rem; padding: 0.35rem 0.6rem; text-align: center; box-shadow: inset 0 0 0 1px var(--color-ink); font-weight: 600; font-size: var(--step--1); }
+.sizes .size-out { color: var(--color-muted); box-shadow: inset 0 0 0 1px var(--color-line-soft); text-decoration: line-through; }
+.product-section { margin-block-start: var(--space-xl); padding-block-start: var(--space-m); border-block-start: 1px solid var(--color-line); }
+.product-story p, .product-story h3 { max-width: 40rem; }
+.colour-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); gap: var(--space-m) var(--space-s);
+               list-style: none; padding: 0; margin: var(--space-m) 0 0; }
+.colour figure { margin: 0; }
+.colour img { inline-size: 100%; block-size: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.colour-name { margin-block: 0.5rem 0; font-weight: 600; }
+.colour-fabric { margin: 0.1rem 0 0.5rem; font-size: var(--step--1); color: var(--color-muted); }
+.colour .sizes li { min-inline-size: 2.25rem; padding: 0.2rem 0.4rem; }
+.colour-order { margin-block: 0.5rem 0; font-size: var(--step--1); }
+.colour:target img { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.product-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: var(--space-m) var(--space-s);
+                list-style: none; padding: 0; margin: var(--space-m) 0; }
+.product-card { display: block; color: var(--color-ink); text-decoration: none; }
+.product-card figure { margin: 0 0 0.5rem; }
+.product-card img { inline-size: 100%; block-size: auto; aspect-ratio: 3 / 4; object-fit: cover; }
+.product-card:hover img { filter: brightness(0.92); }
+.product-card-name { display: block; font-weight: 600; }
+.product-card-designation, .product-card-price { display: block; font-size: var(--step--1); color: var(--color-muted); }
+@media print { .product-actions, .colour-order { display: none; } }
