@@ -25,7 +25,7 @@
   --tracking-caps: 0.07em;
   --page-max: 84rem;
   --gutter: clamp(1rem, 0.5rem + 2.4vw, 2.2rem);
-  --header-h: 3.6rem;
+  --header-h: 4.2rem;
 }
 body { font-size: 0.95rem; letter-spacing: 0.005em; }
 
@@ -45,7 +45,7 @@ a:hover { text-decoration-thickness: 2px; }
 .site-header { position: sticky; inset-block-start: 0; z-index: 20; background: var(--color-paper); border: 0; }
 .site-header-inner { position: relative; max-width: none; min-block-size: var(--header-h); padding-block: 0.6rem; justify-content: flex-start; }
 .brand { position: absolute; inset-inline-start: 50%; inset-block-start: 50%; translate: -50% -50%; align-items: center; }
-.brand-logo { block-size: 1.35rem; inline-size: auto; }
+.brand-logo { block-size: clamp(1.6rem, 1rem + 1vw, 2.4rem); inline-size: auto; }   /* 30px at 1440, 38px max */
 .brand-name { font-size: 1.1rem; letter-spacing: 0.04em; text-transform: uppercase; }
 .brand-tagline { display: none; }
 .site-nav { flex: 1 1 auto; }
@@ -57,7 +57,7 @@ a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 47.99rem) {
   .site-header-inner { flex-direction: column; align-items: stretch; gap: 0.4rem; padding-block: 0.7rem 0.5rem; }
   .brand { position: static; translate: none; align-self: center; }
-  .brand-logo { block-size: 1.1rem; }
+  .brand-logo { block-size: 1.45rem; }
   .site-nav ul { flex-wrap: nowrap; justify-content: center; gap: 0 1.1rem; overflow-x: auto; }
   .site-nav li:nth-child(2) { margin-inline-end: 0; }
   .lang { position: absolute; inset-inline-end: var(--gutter); inset-block-start: 0.6rem; margin: 0; }
@@ -90,10 +90,11 @@ body:has(.page > .cover) .site-header :focus-visible { outline-color: #fff; }
   padding: 0 var(--gutter) 7svh; color: #fff; }
 .page:has(> .cover) > .page-header .lead { color: #fff; font-size: 0.75rem; }
 .page:has(> .cover) > .page-header a { color: #fff; }
-@media (min-width: 60rem) {          /* base.css puts a portrait cover beside the title: not here */
+@media (min-width: 60rem) {          /* base.css puts a portrait cover beside the title: not here;
+                                        an upright photo is cut at the bottom only (heads kept) */
   .page:has(> .cover-portrait) { display: block; max-width: none; padding: 0; }
   .page:has(> .cover-portrait) > .cover-portrait { margin: 0; }
-  .page:has(> .cover-portrait) > .cover-portrait img { max-height: none; block-size: 100svh; }
+  .page:has(> .cover-portrait) > .cover-portrait img { max-height: none; block-size: 100svh; object-position: 50% 0%; }
   .page:has(> .cover-portrait) > .page-body { padding-inline: var(--gutter); }
 }
 
